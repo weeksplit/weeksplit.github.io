@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <title>WeekSplit</title>
+  <rect x="8" y="8" width="240" height="240" rx="52" fill="#1D6A4C"/>
+  <!-- three weekly strips, pulled slightly apart -->
+  <rect x="46"  y="58"  width="150" height="38" rx="10" fill="#FFFFFF"/>
+  <rect x="62"  y="109" width="150" height="38" rx="10" fill="#FFFFFF" fill-opacity="0.92"/>
+  <rect x="46"  y="160" width="150" height="38" rx="10" fill="#FFFFFF" fill-opacity="0.84"/>
+  <!-- week notch: 7 day ticks on the middle strip -->
+  <g fill="#1D6A4C">
+    <rect x="80"  y="122" width="8" height="12" rx="2"/>
+    <rect x="98"  y="122" width="8" height="12" rx="2"/>
+    <rect x="116" y="122" width="8" height="12" rx="2"/>
+    <rect x="134" y="122" width="8" height="12" rx="2"/>
+    <rect x="152" y="122" width="8" height="12" rx="2"/>
+    <rect x="170" y="122" width="8" height="12" rx="2" fill="#9CC8B2"/>
+    <rect x="188" y="122" width="8" height="12" rx="2" fill="#9CC8B2"/>
+  </g>
+</svg>

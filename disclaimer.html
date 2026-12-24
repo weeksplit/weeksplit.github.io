@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<title>WeekSplit disclaimer</title>
+<meta name="description" content="WeekSplit is a free Windows app that retrieves the submissions of a KoboToolbox form, splits them by week into Excel files with a backup, and deletes them from Kobo only when you confirm.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="logo-small.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="logo-small.svg" width="28" height="28" alt=""> WeekSplit</a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="index.html#install">Install</a>
+      <a href="user-guide.html">User guide</a>
+      <a href="release-notes.html">Release notes</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="disclaimer.html" aria-current="page">Disclaimer</a>
+    </nav>
+  </div>
+</header>
+<main class="doc">
+  <div class="wrap narrow">
+<h1>WeekSplit disclaimer</h1>
+<h3 id="1-software-and-warranty">1. Software and Warranty</h3>
+<p>WeekSplit is free software distributed under the MIT License. It is provided &quot;AS IS&quot;, without warranties or guarantees of any kind, express or implied.</p>
+<p>You use the software at your own risk. To the maximum extent permitted by applicable law, the author and contributors shall not be liable for any damages or losses arising from the use of, or inability to use, WeekSplit, including data loss, data corruption, interrupted operations, or other direct or indirect consequences.</p>
+<h3 id="2-data-retrieval-and-deletion">2. Data Retrieval and Deletion</h3>
+<p>WeekSplit retrieves submissions from your KoboToolbox server, processes them into weekly Excel files, and can permanently delete the corresponding submissions from KoboToolbox.</p>
+<p>Deletion is subject to several safeguards, including:</p>
+<ul>
+<li>A mandatory local backup before deletion.</li>
+<li>Verification of generated files in the selected destinations.</li>
+<li>A re-check immediately before deletion.</li>
+<li>Deletion of only the exact submission IDs retrieved for the run.</li>
+<li>Explicit user confirmation, including confirmation of the number of submissions to be deleted.</li>
+<li>A post-deletion check to verify the result.</li>
+</ul>
+<p>Submissions edited on Kobo after they were saved are not deleted.</p>
+<p><strong>Important:</strong> Deletion from KoboToolbox is irreversible. WeekSplit cannot guarantee the recovery of deleted submissions or attachments. You are responsible for reviewing the files, verifying your backups and ensuring that you have retained everything you need before authorizing deletion. Before your first deletion, keep your own export of the form from Kobo.</p>
+<p>Attachment handling depends on the option selected for each run. If you choose to delete submissions without first saving copies of their attachments, you acknowledge that those attachments may be permanently lost.</p>
+<h3 id="3-safety-and-scheduled-operations">3. Safety and Scheduled Operations</h3>
+<p>Dry-run mode is enabled by default. While it is active, WeekSplit does not delete submissions from KoboToolbox.</p>
+<p>Turning off dry-run is required before a real deletion can take place. Additional safeguards and explicit confirmation are still required.</p>
+<p>Scheduled runs do not automatically delete submissions. They can retrieve, process, save and verify files, but deletion remains pending until you explicitly approve it.</p>
+<p>These safeguards reduce the risk of accidental deletion but cannot eliminate every risk associated with software errors, network failures or unexpected behaviour.</p>
+<h3 id="4-data-protection-and-user-responsibility">4. Data Protection and User Responsibility</h3>
+<p>Your KoboToolbox forms and submissions may contain personal, confidential or sensitive information.</p>
+<p>You are responsible for ensuring that your use of WeekSplit complies with applicable data protection, privacy and confidentiality requirements.</p>
+<p>This includes ensuring that you have the necessary authorization to access, process, export, store and delete the data, and that downloaded files and backups are adequately protected.</p>
+<h3 id="5-data-storage-and-privacy">5. Data Storage and Privacy</h3>
+<p>WeekSplit runs on your computer: your settings, run history, Kobo token and files stay on it and in the folders you choose, and nothing is sent to the developer. If you choose a folder synchronized by a cloud service, such as OneDrive or Google Drive, that service also stores the files under its own terms. The privacy policy explains what WeekSplit stores, where, and what it connects to.</p>
+<h3 id="6-third-party-services-and-independence">6. Third-Party Services and Independence</h3>
+<p>WeekSplit is an independent project. It is not affiliated with, sponsored by, officially associated with or endorsed by KoboToolbox or its developers.</p>
+<p>WeekSplit uses KoboToolbox APIs to interact with your forms and submissions. The availability, functionality, compatibility and policies of KoboToolbox and any self-hosted KoboToolbox server are outside the control of the WeekSplit author.</p>
+<p>Changes to these services or their APIs may affect WeekSplit's functionality.</p>
+<h3 id="7-acceptance">7. Acceptance</h3>
+<p>By accepting this disclaimer and using WeekSplit, you acknowledge that you have read and understood these conditions and accept responsibility for your use of the application, including operations that may result in the permanent deletion of data from your KoboToolbox server.</p>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>WeekSplit is an independent project, not affiliated with or endorsed by KoboToolbox.</p>
+    <p>Public beta: WeekSplit is provided “as is”, without warranty of any kind. Read the <a href="disclaimer.html">disclaimer</a> before you use it, and keep your own export of a form from Kobo before your first deletion.</p>
+    <p>© 2026 Pyabalo Victor Komou · <a href="LICENSE.txt">MIT License</a> · <a href="mailto:weeksplit@gmail.com">weeksplit@gmail.com</a></p>
+  </div>
+</footer>
+</body>
+</html>

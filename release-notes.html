@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<title>WeekSplit 1.0.0-beta.1 release notes</title>
+<meta name="description" content="WeekSplit is a free Windows app that retrieves the submissions of a KoboToolbox form, splits them by week into Excel files with a backup, and deletes them from Kobo only when you confirm.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="logo-small.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="logo-small.svg" width="28" height="28" alt=""> WeekSplit</a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="index.html#install">Install</a>
+      <a href="user-guide.html">User guide</a>
+      <a href="release-notes.html" aria-current="page">Release notes</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="disclaimer.html">Disclaimer</a>
+    </nav>
+  </div>
+</header>
+<main class="doc">
+  <div class="wrap narrow">
+<h1>WeekSplit <span class="nowrap">1.0.0-beta.1</span> release notes</h1>
+<p><em>Weekly Excel files from KoboToolbox · public beta · 24 December 2026</em></p>
+<p>WeekSplit retrieves the submissions of a KoboToolbox form, splits them by week into Excel files with a backup, and only when you approve it, deletes them from Kobo. It runs on your Windows PC: nothing is sent to its developer.</p>
+<h2 id="download">Download</h2>
+<ul>
+<li><code>WeekSplit-1.0.0-beta.1-setup.exe</code>: Windows 11 (64-bit). Windows 10 should work but hasn't been tested in this beta. Installs for your Windows user only, without administrator rights.</li>
+<li><code>SHA256SUMS.txt</code>: to check the download. In PowerShell, <code>Get-FileHash .\WeekSplit-1.0.0-beta.1-setup.exe</code> must show the same number.</li>
+</ul>
+<p>Website and user guide: <a href="https://weeksplit.github.io">https://weeksplit.github.io</a></p>
+<h2 id="what-it-does">What it does</h2>
+<ul>
+<li><strong>A first start in three steps</strong>: your Kobo server (Global, EU or your own) and API token, the folder for the files, and how they are named. <strong>Dry-run is on</strong>: nothing is deleted from Kobo until you turn it off.</li>
+<li><strong>A weekly run in six steps</strong>: choose the form and the submissions (by question, validation status and date), preview them, split them by week with your own file, folder and sheet names, save the files (each one read back and checked) with a backup, then delete from Kobo only after every check passes again and you type the number of submissions.</li>
+<li><strong>Attachments</strong>: download them, then delete; keep them on Kobo; or delete them without a copy, after an extra confirmation.</li>
+<li><strong>Saved runs</strong>, by hand or on a schedule (Windows Task Scheduler, even with WeekSplit closed). A scheduled run never deletes on its own: it saves the files and waits for your approval.</li>
+<li><strong>Submissions edited on Kobo after they were saved are never deleted</strong>: WeekSplit finds them, and <em>Export corrections</em> saves them again.</li>
+<li><strong>Uninstall</strong> removes the app, its shortcuts and your scheduled tasks. <em>Also remove my data</em> (unticked) also removes your settings, history, logs, saved token and downloaded working data. Backups and exported files are never removed.</li>
+</ul>
+<h2 id="before-you-install">Before you install</h2>
+<ul>
+<li><strong>WeekSplit is not code-signed yet.</strong> Windows warns you: <em>Windows protected your PC</em> → <strong>More info</strong> → <strong>Run anyway</strong>. With <strong>Smart App Control</strong> on (Windows 11), Windows blocks it without that choice: the user guide explains.</li>
+<li>It needs the <strong>Microsoft Edge WebView2 Runtime</strong>, already part of Windows 11.</li>
+<li><strong>The first launch can take up to a minute.</strong></li>
+<li><strong>Before your first deletion, keep your own export of the form from Kobo.</strong></li>
+</ul>
+<h2 id="known-limitations">Known limitations</h2>
+<ul>
+<li>Windows only, in English.</li>
+<li>Not code-signed yet (the warnings above).</li>
+<li>Files go to folders on your PC. A SharePoint library synced with OneDrive on your PC works as one.</li>
+<li>One run at a time.</li>
+<li>No automatic update check: new versions are announced on the website.</li>
+<li>This is a beta: please report anything that goes wrong.</li>
+</ul>
+<h2 id="licence-disclaimer-and-privacy">Licence, disclaimer and privacy</h2>
+<p>WeekSplit is free software under the MIT License. The disclaimer and the privacy policy are in the app (<strong>Settings → About</strong>) and on the website. The source code will be published the week after this beta, under the same licence.</p>
+<h2 id="contact">Contact</h2>
+<p>Support and privacy questions: <a href="mailto:weeksplit@gmail.com">weeksplit@gmail.com</a></p>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>WeekSplit is an independent project, not affiliated with or endorsed by KoboToolbox.</p>
+    <p>Public beta: WeekSplit is provided “as is”, without warranty of any kind. Read the <a href="disclaimer.html">disclaimer</a> before you use it, and keep your own export of a form from Kobo before your first deletion.</p>
+    <p>© 2026 Pyabalo Victor Komou · <a href="LICENSE.txt">MIT License</a> · <a href="mailto:weeksplit@gmail.com">weeksplit@gmail.com</a></p>
+  </div>
+</footer>
+</body>
+</html>

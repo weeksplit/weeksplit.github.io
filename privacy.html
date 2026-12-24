@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<title>WeekSplit privacy policy</title>
+<meta name="description" content="WeekSplit is a free Windows app that retrieves the submissions of a KoboToolbox form, splits them by week into Excel files with a backup, and deletes them from Kobo only when you confirm.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="logo-small.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="logo-small.svg" width="28" height="28" alt=""> WeekSplit</a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="index.html#install">Install</a>
+      <a href="user-guide.html">User guide</a>
+      <a href="release-notes.html">Release notes</a>
+      <a href="privacy.html" aria-current="page">Privacy</a>
+      <a href="disclaimer.html">Disclaimer</a>
+    </nav>
+  </div>
+</header>
+<main class="doc">
+  <div class="wrap narrow">
+<h1>WeekSplit privacy policy</h1>
+<p><em>Last updated: 24 December 2026 · Applies to WeekSplit 1.0.0-beta</em></p>
+<h2 id="in-short">In short</h2>
+<p>WeekSplit is a local Windows desktop application. It does not require a WeekSplit account, operate its own data server or send usage information to its developer.</p>
+<p>It connects to the KoboToolbox server you configure. Your application data, credentials, retrieved submissions, exported files and backups are stored locally on your computer or in folders you explicitly choose.</p>
+<h2 id="1-what-weeksplit-stores-and-where">1. What WeekSplit stores, and where</h2>
+<p>WeekSplit stores different types of information in different locations:</p>
+<ul>
+<li><strong>Settings, form information and run history:</strong> stored in the application's local database, under <code>%APPDATA%\WeekSplit</code>.</li>
+<li><strong>Logs:</strong> stored in <code>%APPDATA%\WeekSplit\logs</code>. Logs record operational information, such as the Kobo server address, form IDs, run numbers and counts, the names of scheduled tasks (which include your Windows account's security identifier), the program's location on your computer and, when an error occurs, the files or folders involved. These locations can include your Windows user name. Logs do not intentionally contain submission content, passwords or authentication tokens.</li>
+<li><strong>Your Kobo API token:</strong> stored in Windows Credential Manager, under the WeekSplit service, with one credential entry for each Kobo server you saved a token for. Changing the server in Settings does not remove the previous server's entry. The token is not stored in the application's database or ordinary configuration files.</li>
+<li><strong>Retrieved submission data and temporary working files:</strong> stored locally under <code>%APPDATA%\WeekSplit\runs</code>. This includes raw submission data, intermediate processing files and generated workbooks.</li>
+<li><strong>Weekly Excel files, attachments and backups:</strong> stored in the output and backup folders configured by the user.</li>
+</ul>
+<p>Temporary working data is automatically removed once a run has ended and its retention period has passed: 30 days by default, which you can change in Settings → Local &amp; backup (from 1 to 365 days). The removal takes place during the background cleanup the application performs at startup. This applies to completed, simulated and abandoned runs, and to runs whose submissions were kept on KoboToolbox, including scheduled runs waiting for your approval. The working data of a discarded run is removed immediately. An unfinished run keeps its working data until it ends. This cleanup does not remove exported files or permanent backups.</p>
+<p><code>%APPDATA%</code> is part of your Windows roaming profile. In organizations that use roaming profiles or folder redirection, Windows may copy it, including the retrieved submission data and the logs, to the organization's servers.</p>
+<p>Backups and exported files may contain personal or confidential information collected through your KoboToolbox forms. You are responsible for protecting these files.</p>
+<h2 id="2-what-weeksplit-connects-to">2. What WeekSplit connects to</h2>
+<p>WeekSplit communicates with:</p>
+<ul>
+<li><strong>Your KoboToolbox server:</strong> the server configured in Settings → Kobo. WeekSplit connects to it to list forms, retrieve submissions, download attachments and, only following the required safeguards and your explicit confirmation, delete submissions.</li>
+</ul>
+<p>WeekSplit does not send usage statistics, analytics, telemetry or automatic crash reports to its developer or other third parties. It does not automatically check for application updates.</p>
+<p>The application window uses Microsoft Edge WebView2, a Windows component, to display WeekSplit's local interface. WeekSplit disables WebView2's background network connections and component-update checks.</p>
+<p>A secure-DNS check through your computer's configured DNS provider may nevertheless occur. This communication is independent of WeekSplit's Kobo data-processing operations.</p>
+<p>Links to external help pages and websites open in your default web browser. The privacy practices of those websites apply when you visit them.</p>
+<h2 id="3-scheduled-runs-and-notifications">3. Scheduled runs and notifications</h2>
+<p>WeekSplit uses Windows Task Scheduler to execute saved run profiles under your Windows user account.</p>
+<p>Scheduled runs do not automatically delete submissions from KoboToolbox. They retrieve, process, save and verify files, then wait for your explicit approval before any deletion can take place.</p>
+<p>Windows notifications and run reports provide operational information, such as run status, counts and generated file information. They do not contain the actual contents of your submissions or attachments.</p>
+<h2 id="4-cloud-synchronized-folders">4. Cloud-synchronized folders</h2>
+<p>The public beta saves files to local folders selected by the user.</p>
+<p>If you choose a folder synchronized by a cloud service, such as OneDrive, SharePoint synchronization or Google Drive, that service may upload and store the files according to its own privacy policy and terms.</p>
+<p>WeekSplit does not control how these external services process or retain your files.</p>
+<p>Because backups may contain personal or confidential information, we recommend keeping the backup folder outside synchronized or shared locations, unless you have explicitly assessed and accepted the associated risks.</p>
+<p>WeekSplit warns you in Settings → Local &amp; backup when OneDrive synchronizes the backup folder, and then suggests a folder OneDrive does not synchronize. It recognizes only OneDrive: it cannot tell whether another service synchronizes a folder.</p>
+<h2 id="5-your-data-on-kobotoolbox">5. Your data on KoboToolbox</h2>
+<p>Your forms and submissions remain on your configured KoboToolbox server until you authorize an operation that deletes them.</p>
+<p>WeekSplit does not control the privacy, security, retention or availability of your KoboToolbox server. These matters are governed by the policies of KoboToolbox or the organization operating your self-hosted server.</p>
+<h2 id="6-what-the-developer-receives">6. What the developer receives</h2>
+<p>WeekSplit does not automatically transmit your application data, Kobo credentials, submissions, attachments, logs or usage information to its developer.</p>
+<p>If you contact the developer, the developer receives the information you voluntarily include in your message and any files you choose to attach. This information is used to respond to your request.</p>
+<p>Please do not send your Kobo API token, submission contents, confidential information or screenshots containing personal data when requesting support.</p>
+<h2 id="7-your-control-over-your-data">7. Your control over your data</h2>
+<p>You remain in control of your locally stored information.</p>
+<ul>
+<li>You can remove your Kobo API token from Windows Credential Manager at any time (WeekSplit itself has no button for this). Doing so prevents WeekSplit from authenticating with that credential until you configure it again.</li>
+<li>You can choose where your exported files and backups are stored.</li>
+<li>You can delete exported files and backups yourself when they are no longer required.</li>
+<li>When uninstalling WeekSplit, you can select <strong>Also remove my data</strong> to remove the application's settings, run history, logs and saved credentials (the token entries of every Kobo server WeekSplit knows), the retrieved submission data and temporary working files under <code>%APPDATA%\WeekSplit\runs</code>, and the copies of the application's database made before updates.</li>
+<li>If you uninstall without selecting this option, application data may remain on your computer.</li>
+<li>Installing and uninstalling WeekSplit each write a log file in your Windows temporary folder (<code>%TEMP%</code>): the installer's <em>Setup Log</em> file, and <code>WeekSplit-uninstall.log</code>. They record the folders and files concerned, which can include your Windows user name, and the uninstall log names the Kobo servers whose saved tokens were removed, never the tokens themselves. These two files remain after uninstallation, and you can delete them.</li>
+</ul>
+<p><strong>Important:</strong> WeekSplit deliberately does not delete your exported files or backups during uninstallation. These files may contain the only remaining copies of submissions previously deleted from KoboToolbox. You must remove them yourself when appropriate.</p>
+<h2 id="8-the-weeksplit-website">8. The WeekSplit website</h2>
+<p>This policy applies to the WeekSplit desktop application.</p>
+<p>The WeekSplit website is a static site hosted on GitHub Pages. It uses no analytics and sets no cookies of its own. GitHub, as its host, may keep technical logs of visits and downloads under its own privacy policy.</p>
+<h2 id="9-changes-to-this-policy">9. Changes to this policy</h2>
+<p>This policy may be updated to reflect changes to WeekSplit's functionality, data handling or applicable requirements. The date of the latest revision is shown at the top of this policy.</p>
+<p>One acceptance covers the disclaimer and this privacy policy. If either text changes, WeekSplit asks you to accept them again before you continue.</p>
+<h2 id="10-contact">10. Contact</h2>
+<p>For privacy-related questions, support requests or concerns about WeekSplit's data handling, contact:</p>
+<p>WeekSplit Support: <a href="mailto:weeksplit@gmail.com">weeksplit@gmail.com</a></p>
+<p>Website: <a href="https://weeksplit.github.io">https://weeksplit.github.io</a></p>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>WeekSplit is an independent project, not affiliated with or endorsed by KoboToolbox.</p>
+    <p>Public beta: WeekSplit is provided “as is”, without warranty of any kind. Read the <a href="disclaimer.html">disclaimer</a> before you use it, and keep your own export of a form from Kobo before your first deletion.</p>
+    <p>© 2026 Pyabalo Victor Komou · <a href="LICENSE.txt">MIT License</a> · <a href="mailto:weeksplit@gmail.com">weeksplit@gmail.com</a></p>
+  </div>
+</footer>
+</body>
+</html>

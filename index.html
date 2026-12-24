@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<title>WeekSplit · Weekly Excel files from KoboToolbox</title>
+<meta name="description" content="WeekSplit is a free Windows app that retrieves the submissions of a KoboToolbox form, splits them by week into Excel files with a backup, and deletes them from Kobo only when you confirm.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="logo-small.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-current="page"><img src="logo-small.svg" width="28" height="28" alt=""> WeekSplit</a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="index.html#install">Install</a>
+      <a href="user-guide.html">User guide</a>
+      <a href="release-notes.html">Release notes</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="disclaimer.html">Disclaimer</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <img class="hero-logo" src="logo.svg" width="72" height="72" alt="">
+      <h1>WeekSplit</h1>
+      <p class="tagline">Weekly Excel files from KoboToolbox</p>
+      <a class="button" href="https://github.com/weeksplit/weeksplit/releases/tag/v1.0.0-beta.1">Download WeekSplit 1.0.0-beta.1</a>
+      <p class="meta">Version 1.0.0-beta.1 · Windows 11 (64-bit) · <a href="release-notes.html">Release notes</a></p>
+      <p class="meta">Windows 10 should work but hasn't been tested in this beta.</p>
+      <ul class="badges" aria-label="Free, MIT License, public beta">
+        <li>Free</li>
+        <li>MIT License</li>
+        <li>Public beta</li>
+      </ul>
+    </div>
+    <figure class="shot">
+      <a href="images/split.png"><img src="images/split.png" width="1280" height="652" alt="WeekSplit's Split &amp; names step: the plan of the weekly Excel files, one line per file with its name, folder, sheet and number of rows."></a>
+      <figcaption>Split &amp; names: every weekly file, before anything is written. Sample data from a test form.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="what">
+  <div class="wrap">
+    <h2>What it does</h2>
+    <p class="lead">WeekSplit retrieves the submissions of a KoboToolbox form, splits them by week into Excel files, saves them in a folder you choose with a backup, and only then, if you ask it to, deletes those submissions from Kobo. Everything runs on your PC.</p>
+    <div class="grid three">
+      <div class="card">
+        <h3>One Excel file per week</h3>
+        <p>With your own file, folder and sheet names, numbered in order, each file read back and checked after it is saved.</p>
+      </div>
+      <div class="card">
+        <h3>The submissions you choose</h3>
+        <p>A period, the date the weeks are split on, and if you like conditions on questions and the validation status.</p>
+      </div>
+      <div class="card">
+        <h3>Attachments too</h3>
+        <p>Download photos and files with the submissions, keep them on Kobo, or delete them without a copy after an extra confirmation.</p>
+      </div>
+      <div class="card">
+        <h3>Saved runs and schedules</h3>
+        <p>A regular run in one click, or on a schedule with Windows Task Scheduler, even when WeekSplit is closed.</p>
+      </div>
+      <div class="card">
+        <h3>Nothing sent to the developer</h3>
+        <p>WeekSplit connects only to your Kobo server. No account of its own, no analytics, no automatic update check.</p>
+      </div>
+      <div class="card">
+        <h3>A history of every run</h3>
+        <p>Its files, its selection, its log and its submissions, and an unfinished run resumes where it stopped.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap narrow">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><strong>Connect to Kobo.</strong> Choose your server (the Global server, the EU server or your own) and paste your API token. WeekSplit keeps the token in the Windows Credential Manager.</li>
+      <li><strong>Choose the form and the submissions.</strong> A period, and conditions if you like. WeekSplit downloads the submissions, 1,000 at a time.</li>
+      <li><strong>Preview and split by week.</strong> Check the counts, the weeks and the columns, then see the name, folder, sheet and rows of every weekly file before anything is written.</li>
+      <li><strong>Save the files and a backup.</strong> Each file is saved, read back and checked. A backup with the raw data, a combined workbook and a manifest is written last.</li>
+      <li><strong>Delete from Kobo, only if you want to.</strong> After every check passes again and you type the number of submissions. Or finish without deleting: everything stays on Kobo.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="safety" class="safety">
+  <div class="wrap">
+    <h2>Safety</h2>
+    <div class="two">
+      <div class="stack">
+        <div class="card">
+          <h3>Dry-run is on by default</h3>
+          <p>While it is on, WeekSplit never deletes anything on Kobo: you can try every step, deletion included, which is only simulated. You turn it off in Settings when you are ready.</p>
+        </div>
+        <div class="card">
+          <h3>A backup, always</h3>
+          <p>WeekSplit deletes only the submissions of a run whose files are saved and checked, and whose backup is written and unchanged.</p>
+        </div>
+        <div class="card">
+          <h3>You type the number</h3>
+          <p>Before any deletion, WeekSplit checks the files, the backup, the attachments and your Kobo access again, then asks you to type the number of submissions. Afterwards it asks Kobo how many remain.</p>
+        </div>
+      </div>
+      <figure class="shot">
+        <a href="images/delete.png"><img src="images/delete.png" width="1280" height="762" alt="WeekSplit's Delete from Kobo step with dry-run on: the checks of the files, the backup, the attachments and Kobo, the box for the typed number of submissions, and the Simulate deletion button."></a>
+        <figcaption>Delete from Kobo, with dry-run on: every check, the typed number, and nothing deleted. Sample data from a test form.</figcaption>
+      </figure>
+    </div>
+    <p>A scheduled run never deletes on its own: it saves the files and the backup, then waits for your approval. Submissions edited on Kobo after they were saved are not deleted.</p>
+    <p class="note"><strong>Deleting from Kobo is permanent.</strong> Before your first deletion, keep your own export of the form from Kobo, and keep the backup folder safe: after a deletion, it holds the only copy of what was deleted.</p>
+  </div>
+</section>
+
+<section id="install">
+  <div class="wrap narrow">
+    <h2>Install</h2>
+    <h3 id="requirements">Requirements</h3>
+    <p><strong>You need</strong>: Windows 11 (64-bit), a KoboToolbox account and its API token, and a folder for the files. Windows 10 should work but hasn't been tested in this beta.</p>
+<p>WeekSplit draws its window with Microsoft Edge WebView2, which Windows 11 already has. If it is missing (some Windows 10 PCs), the installer says so and gives Microsoft's download link. Install it before you start WeekSplit.</p>
+
+    <h3>Download and check</h3>
+    <ol>
+      <li>Download <code>WeekSplit-1.0.0-beta.1-setup.exe</code> from the <a href="https://github.com/weeksplit/weeksplit/releases/tag/v1.0.0-beta.1">release page of WeekSplit 1.0.0-beta.1</a>, and <code>SHA256SUMS.txt</code> beside it if you want to check the download.</li>
+      <li><em>Optional, to check the download</em>: in the Downloads folder, Shift + right-click → <strong>Open in Terminal</strong> (or PowerShell), then type:
+        <pre><code>Get-FileHash .\WeekSplit-1.0.0-beta.1-setup.exe</code></pre>
+        The hash it shows must be the same as the one in <code>SHA256SUMS.txt</code>, which is:
+        <p class="hash">11e307c5abb2e958d73b5bdd34675931587ecbafc2305bfaa3e5026627f7038b</p>
+        If it isn't, delete the file and download it again.</li>
+      <li>Run the installer. It needs <strong>no administrator rights</strong>: it installs WeekSplit for your Windows user only, in <code>%LOCALAPPDATA%\Programs\WeekSplit</code>, with a Start-menu shortcut and, if you tick it, a Desktop shortcut. The first launch can take up to a minute.</li>
+    </ol>
+    <h3 id="warnings">Windows warnings</h3>
+    <p>WeekSplit is not signed with a code-signing certificate yet, so Windows doesn't know it and warns you. This is expected for this beta.</p>
+    <ul>
+      <li><strong>Your browser</strong> may say the file <em>isn't commonly downloaded</em>. In Microsoft Edge: open the download's <strong>…</strong> menu → <strong>Keep</strong> → <strong>Show more</strong> → <strong>Keep anyway</strong>.</li>
+      <li><strong>“Windows protected your PC”</strong> (Microsoft Defender SmartScreen): click <strong>More info</strong>, then <strong>Run anyway</strong>.</li>
+      <li><strong>Smart App Control</strong> (Windows 11) blocks apps that aren't signed, and offers no <em>Run anyway</em>. You can see whether it is on in <strong>Windows Security → App &amp; browser control → Smart App Control settings</strong>. The only way to install this beta is to turn it off, which lowers the protection of the whole PC. Windows may warn that it can't be turned back on without reinstalling Windows: read its message before you decide. If you prefer to keep it on, wait for a signed version.</li>
+    </ul>
+    <p>Then the <a href="user-guide.html">user guide</a> takes you through the first start and your first run.</p>
+  </div>
+</section>
+
+<section id="docs">
+  <div class="wrap">
+    <h2>Documents</h2>
+    <ul class="links">
+      <li><a href="user-guide.html">User guide<span>Install, set up, run, delete, uninstall</span></a></li>
+      <li><a href="release-notes.html">Release notes<span>WeekSplit 1.0.0-beta.1</span></a></li>
+      <li><a href="privacy.html">Privacy policy<span>What WeekSplit stores, where, and what it connects to</span></a></li>
+      <li><a href="disclaimer.html">Disclaimer<span>The conditions you accept at the first start</span></a></li>
+    </ul>
+    <p>WeekSplit is free software under the <a href="LICENSE.txt">MIT License</a>. Its source code will be published the week after this beta, under the same licence.</p>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap narrow">
+    <h2>Contact</h2>
+    <p>Support and privacy questions: <a href="mailto:weeksplit@gmail.com">weeksplit@gmail.com</a></p>
+    <p>To report a problem, say what you did, what you expected and what happened, and attach the latest log file if you can (<strong>Settings → About → Open log folder</strong>). Please don't send your Kobo API token, the contents of your submissions, or screenshots that show personal data.</p>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>WeekSplit is an independent project, not affiliated with or endorsed by KoboToolbox.</p>
+    <p>Public beta: WeekSplit is provided “as is”, without warranty of any kind. Read the <a href="disclaimer.html">disclaimer</a> before you use it, and keep your own export of a form from Kobo before your first deletion.</p>
+    <p>© 2026 Pyabalo Victor Komou · <a href="LICENSE.txt">MIT License</a> · <a href="mailto:weeksplit@gmail.com">weeksplit@gmail.com</a></p>
+  </div>
+</footer>
+</body>
+</html>

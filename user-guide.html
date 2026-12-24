@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<title>WeekSplit user guide</title>
+<meta name="description" content="WeekSplit is a free Windows app that retrieves the submissions of a KoboToolbox form, splits them by week into Excel files with a backup, and deletes them from Kobo only when you confirm.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="logo-small.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="logo-small.svg" width="28" height="28" alt=""> WeekSplit</a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="index.html#install">Install</a>
+      <a href="user-guide.html" aria-current="page">User guide</a>
+      <a href="release-notes.html">Release notes</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="disclaimer.html">Disclaimer</a>
+    </nav>
+  </div>
+</header>
+<main class="doc">
+  <div class="wrap narrow">
+<h1>WeekSplit user guide</h1>
+<p><em>WeekSplit 1.0.0-beta.1 · Weekly Excel files from KoboToolbox</em></p>
+<p>WeekSplit retrieves the submissions of a KoboToolbox form, splits them by week into Excel files, saves them in a folder you choose with a backup, and only then, if you ask it to, deletes those submissions from Kobo. Everything runs on your PC.</p>
+<p><strong>You need</strong>: Windows 11 (64-bit), a KoboToolbox account and its API token, and a folder for the files. Windows 10 should work but hasn't been tested in this beta.</p>
+<hr />
+<h2 id="1-install">1. Install</h2>
+<ol>
+<li>
+<p>Download <code>WeekSplit-1.0.0-beta.1-setup.exe</code> from WeekSplit's website, and <code>SHA256SUMS.txt</code> beside it if you want to check the download.</p>
+</li>
+<li>
+<p><em>Optional, to check the download</em>: in the Downloads folder, Shift + right-click → <strong>Open in Terminal</strong> (or PowerShell), then type:</p>
+<pre><code>Get-FileHash .\WeekSplit-1.0.0-beta.1-setup.exe
+</code></pre>
+<p>The long number it shows must be the same as the one in <code>SHA256SUMS.txt</code>. If it isn't, delete the file and download it again.</p>
+</li>
+<li>
+<p>Run the installer. It needs <strong>no administrator rights</strong>: it installs WeekSplit for your Windows user only, in <code>%LOCALAPPDATA%\Programs\WeekSplit</code>, with a Start-menu shortcut and, if you tick it, a Desktop shortcut. The first launch can take up to a minute.</p>
+</li>
+</ol>
+<h3 id="windows-warnings">Windows warnings</h3>
+<p>WeekSplit is not signed with a code-signing certificate yet, so Windows doesn't know it and warns you. This is expected for this beta.</p>
+<ul>
+<li><strong>Your browser</strong> may say the file <em>isn't commonly downloaded</em>. In Microsoft Edge: open the download's <strong>…</strong> menu → <strong>Keep</strong> → <strong>Show more</strong> → <strong>Keep anyway</strong>.</li>
+<li><strong>&quot;Windows protected your PC&quot;</strong> (Microsoft Defender SmartScreen): click <strong>More info</strong>, then <strong>Run anyway</strong>.</li>
+<li><strong>Smart App Control</strong> (Windows 11): if it is on, Windows blocks the installer and offers no <em>Run anyway</em>. You can see whether it is on in <strong>Windows Security → App &amp; browser control → Smart App Control settings</strong>. The only way to install this beta is to turn it off, which lowers the protection of the whole PC. Windows may warn that it can't be turned back on without reinstalling Windows: read its message before you decide. If you prefer to keep it on, wait for a signed version.</li>
+</ul>
+<h3 id="webview2">WebView2</h3>
+<p>WeekSplit draws its window with Microsoft Edge WebView2, which Windows 11 already has. If it is missing (some Windows 10 PCs), the installer says so and gives Microsoft's download link. Install it before you start WeekSplit.</p>
+<hr />
+<h2 id="2-first-start">2. First start</h2>
+<h3 id="the-disclaimer">The disclaimer</h3>
+<p>The first window is <strong>Before you start</strong>: five short points about using WeekSplit. The names <strong>disclaimer</strong> and <strong>privacy policy</strong> in the tick box open their full text. Tick <strong>I have read and accept the disclaimer and the privacy policy</strong>, then <strong>Continue</strong>. WeekSplit asks again only if one of these texts changes. Both stay readable in <strong>Settings → About</strong>.</p>
+<h3 id="setup-three-short-steps">Setup: three short steps</h3>
+<p>Each step is the same as its section in Settings. You can skip any step and finish it later there, but <strong>New run</strong> needs Kobo and an output folder.</p>
+<ol>
+<li><strong>Kobo</strong>
+<ul>
+<li><strong>Server</strong>: <em>Global server</em> (<a href="https://kf.kobotoolbox.org">kf.kobotoolbox.org</a>), <em>EU server</em> (<a href="https://eu.kobotoolbox.org">eu.kobotoolbox.org</a>) or <em>Another server</em> (the address you use to open Kobo in your browser, starting with <code>https://</code>).</li>
+<li><strong>API token</strong>: in Kobo, your profile icon (top right) → <strong>Account Settings</strong> → <strong>Security</strong> → <strong>API Key</strong> → <strong>Display</strong>. Copy it and paste it here. <strong>How to find it (KoboToolbox help)</strong> opens Kobo's own help in your browser.</li>
+<li>Click <strong>Save and test connection</strong>. You should see <em>Connected as</em> your user name and the number of your forms.</li>
+<li>Below it, choose a default form if you like, and check the time zone (WeekSplit takes your PC's).</li>
+</ul>
+</li>
+<li><strong>Where files go</strong>: WeekSplit suggests <code>Documents\WeekSplit\output</code>. Click <strong>Use this folder</strong> to accept it, or <strong>Browse…</strong> to choose another one first. WeekSplit writes a small test file there to check it can.
+<em>A SharePoint library synced with OneDrive on your PC works too: choose its folder.</em></li>
+<li><strong>Naming</strong>: how the weekly files, their folders and their sheets are named. The defaults work, and the example under the file pattern shows the name a file will get. Click <strong>Finish</strong>.</li>
+</ol>
+<p><strong>Dry-run is on.</strong> While it is on, WeekSplit never deletes anything on Kobo: you can try every step safely, deletion included (it is only simulated). You turn it off in <strong>Settings → Safety</strong> when you are ready.</p>
+<hr />
+<h2 id="3-a-weekly-run">3. A weekly run</h2>
+<p>Click <strong>New run</strong> in the sidebar. A run has six steps, shown at the top of the page.</p>
+<ol>
+<li><strong>Form &amp; selection</strong>
+<ul>
+<li>Choose the <strong>Form</strong>.</li>
+<li><em>Optional</em>: add conditions under <strong>Selection</strong> (only the submissions that meet every condition are retrieved; no condition means all of them), and choose a <strong>Validation status</strong> (none selected means any status).</li>
+<li>Under <strong>Date</strong>, choose the date the weeks are split on (the submission time, or a date question of the form), and a period: <strong>From</strong> and <strong>To</strong>, or a shortcut such as <em>Last week</em>.</li>
+<li>Click <strong>Check count</strong>, then <strong>Retrieve</strong>. WeekSplit downloads the submissions, 1,000 at a time.</li>
+</ul>
+</li>
+<li><strong>Preview</strong>: check the number of submissions, the weeks and the columns. Choose labels or names for the headers, and labels or codes for the values. Click <strong>Next: split &amp; names</strong>.</li>
+<li><strong>Split &amp; names</strong>
+<ul>
+<li>Check the split date and the month rule (where a week spanning two months goes).</li>
+<li>If some rows have no date: put them in a separate file, or leave them out (they stay on Kobo).</li>
+<li>The plan shows one line per file, with its name, folder, sheet and rows. A file in <strong>red</strong> can't be saved as it is (for example, a file with that name already exists): its reason is written under it.</li>
+<li>If the submissions have attachments (photos, files), choose what happens to them: <strong>Download, then delete</strong>, <strong>Keep on Kobo</strong>, or <strong>Delete without a copy</strong>.</li>
+<li>Click <strong>Save files</strong>.</li>
+</ul>
+</li>
+<li><strong>Save</strong>: each file is saved, then read back and checked. A <strong>backup</strong> is written last (the raw data, a combined workbook and a manifest). If a file failed, <strong>Retry</strong> it. Then:
+<ul>
+<li><strong>Continue to deletion</strong> to go on to step 5, or</li>
+<li><strong>Finish without deleting</strong> to keep everything on Kobo. You can still delete later.</li>
+</ul>
+</li>
+<li><strong>Delete from Kobo</strong>: see the next section.</li>
+<li><strong>Done</strong>: a summary, with buttons to open the output and backup folders.</li>
+</ol>
+<p><strong>One run at a time.</strong> If WeekSplit closes during a run, Home shows it as <strong>Unfinished run</strong>: click <strong>Resume</strong> to go on where it stopped, with the same file names and numbers. To give up a run before its files are saved, open step 1 and click <strong>Discard this run</strong>.</p>
+<p>All runs are listed in <strong>History</strong>. Click a run's date to see its files, its selection, its log and its submissions.</p>
+<hr />
+<h2 id="4-deleting-from-kobo">4. Deleting from Kobo</h2>
+<p>Deleting is permanent: a submission deleted from Kobo, and its attachments, can't be brought back. WeekSplit deletes only the submissions of a run whose files are saved and checked, and only when you confirm.</p>
+<p><strong>Before your first deletion, keep your own export of the form from Kobo.</strong></p>
+<p>On the <strong>Delete from Kobo</strong> page, WeekSplit checks again, when the page opens and again when you click:</p>
+<ul>
+<li><strong>Files</strong>: each weekly file is still in its place and still holds every submission it was saved with.</li>
+<li><strong>Backup</strong>: written, and unchanged.</li>
+<li><strong>Attachments</strong>: handled as you chose.</li>
+<li><strong>Kobo</strong>: your account can still delete this form's submissions.</li>
+<li><strong>Dry-run</strong>: off.</li>
+</ul>
+<p>Then type the number of submissions it shows and click <strong>Delete … submissions from Kobo</strong>. While dry-run is on, the button reads <strong>Simulate deletion</strong>: it does every check, asks for the number too, and deletes nothing.</p>
+<ul>
+<li>WeekSplit deletes in batches. Before each batch it asks Kobo which submissions are still there, so nothing is sent twice. Afterwards Kobo is asked again, and the page shows how many remain (it should be 0).</li>
+<li>If the connection is lost in the middle, the run is <em>partly deleted</em>. <strong>Retry</strong> finishes it, or <strong>Stop here, keep the rest on Kobo</strong> keeps the rest. You can delete them later.</li>
+<li><strong>Submissions edited on Kobo after they were saved are not deleted.</strong> WeekSplit shows them, and <strong>Export corrections</strong> saves them again in a file of their own.</li>
+<li><strong>Delete later</strong>: in <strong>History</strong>, open the run, then <strong>Delete from Kobo</strong>. The same checks run again.</li>
+</ul>
+<p><strong>Your backup is then the only copy</strong> of what was deleted. Keep the backup folder safe. Avoid a shared or synced folder, as a backup holds the forms' personal data: WeekSplit warns you when OneDrive syncs it.</p>
+<hr />
+<h2 id="5-saved-runs">5. Saved runs</h2>
+<p>A saved run remembers a form, its selection, a period, the names, the output folder and the attachment choice, so a regular run takes one click, or none.</p>
+<ul>
+<li><strong>Saved runs</strong> → <strong>New saved run</strong>: give it a name and fill in its sections. The period is relative: <strong>Since the last run</strong> (every submission no run of this form has saved yet), <strong>Last week</strong>, <strong>Last month</strong> or <strong>All</strong>. Then <strong>Save saved run</strong>.</li>
+<li><strong>Run now</strong> runs it in the background. <strong>Open as a new run</strong> opens the wizard already filled in, for a run you follow step by step.</li>
+<li><strong>Run on a schedule</strong>: every day, every week on a given day, or every month on a given day, at a time of your PC's clock. Windows starts it (Task Scheduler) even when WeekSplit is closed, as long as you are signed in to Windows. The editor shows the next three runs.</li>
+</ul>
+<p><strong>A scheduled run never deletes on its own.</strong> It saves the files and the backup, then waits <strong>for your approval</strong>. A Windows notification tells you, and so does Home. Open the run, then:</p>
+<ul>
+<li><strong>Approve deletion</strong> opens the <strong>Delete from Kobo</strong> page, with every check and the typed number, or</li>
+<li><strong>Keep on Kobo</strong> ends the wait and deletes nothing.</li>
+</ul>
+<p>If nothing new came in, the run ends <em>Nothing new</em> and uses no file number.</p>
+<p><strong>Missed runs</strong>: if your PC was off, the missed runs go one after the other at your next sign-in, oldest first. After more than 4 missed runs, none goes on its own: the saved run <em>needs attention</em>, and <strong>Open as a new run</strong> fills the wizard with the whole gap, or <strong>Skip them</strong> leaves those weeks on Kobo without weekly files.</p>
+<hr />
+<h2 id="6-settings">6. Settings</h2>
+<table>
+<thead>
+<tr>
+<th>Tab</th>
+<th>What it holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Kobo</strong></td>
+<td>Server, API token (shown only as its last four characters), default form, time zone</td>
+</tr>
+<tr>
+<td><strong>Local &amp; backup</strong></td>
+<td>The output folder and the backup folder, and how many days a finished run's working data is kept (30 by default)</td>
+</tr>
+<tr>
+<td><strong>Naming</strong></td>
+<td>The patterns of the file, folder and sheet names, the numbering, and each form's next number</td>
+</tr>
+<tr>
+<td><strong>Run defaults</strong></td>
+<td>The split date, the month rule, labels or codes</td>
+</tr>
+<tr>
+<td><strong>Safety</strong></td>
+<td><strong>Dry-run</strong> (on by default), and the default choice for attachments</td>
+</tr>
+<tr>
+<td><strong>About</strong></td>
+<td>The version, the licence, the disclaimer and the privacy policy, where your data is, <strong>Open log folder</strong></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="7-your-data">7. Your data</h2>
+<p>WeekSplit sends nothing to its developer. It connects only to your Kobo server.</p>
+<ul>
+<li><strong>Settings, run history and logs</strong>: in <code>%APPDATA%\WeekSplit</code> on your PC, with the submissions downloaded for each run (its working data, removed by default 30 days after the run ends).</li>
+<li><strong>Kobo token</strong>: in the Windows Credential Manager, never in a file.</li>
+<li><strong>Weekly files and backups</strong>: in the folders you chose.</li>
+</ul>
+<p>The privacy policy (in <strong>Settings → About</strong>, and on the website) says exactly what WeekSplit stores, where, for how long, and what it connects to.</p>
+<hr />
+<h2 id="8-uninstall">8. Uninstall</h2>
+<p>Open <strong>Settings → Apps → Installed apps</strong> (on Windows 10: <strong>Apps &amp; features</strong>), find <strong>WeekSplit</strong>, then <strong>Uninstall</strong>.</p>
+<p>The uninstaller first asks whether to <strong>Also remove my data</strong> (unticked). Then it removes WeekSplit, its shortcuts and your scheduled tasks, so your saved runs no longer start on their own:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Unticked</th>
+<th>Ticked</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The program, its shortcuts, your scheduled tasks</td>
+<td>Removed</td>
+<td>Removed</td>
+</tr>
+<tr>
+<td>Settings, run history and logs</td>
+<td>Kept</td>
+<td>Removed</td>
+</tr>
+<tr>
+<td>Saved Kobo token</td>
+<td>Kept</td>
+<td>Removed</td>
+</tr>
+<tr>
+<td>The submissions downloaded for runs (WeekSplit's working data)</td>
+<td>Kept</td>
+<td>Removed</td>
+</tr>
+<tr>
+<td>The copies of WeekSplit's database made before updates</td>
+<td>Kept</td>
+<td>Removed</td>
+</tr>
+<tr>
+<td>Backups and exported weekly files</td>
+<td><strong>Kept</strong></td>
+<td><strong>Kept</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Backups and exported files are never removed: a backup can be the only copy of what was deleted from Kobo. Delete them yourself when you no longer need them.</p>
+<p>If the uninstaller says it could not remove everything, the list of what is left is in <code>WeekSplit-uninstall.log</code>, in your Windows temporary folder (<code>%TEMP%</code>).</p>
+<hr />
+<h2 id="9-help">9. Help</h2>
+<ul>
+<li>Something went wrong? <strong>Settings → About → Open log folder</strong>. The logs never hold your token.</li>
+<li>To report a problem, use the contact address on WeekSplit's website. Say what you did, what you expected and what happened, and attach the latest log file if you can.</li>
+</ul>
+<h3 id="known-limitations-of-this-beta">Known limitations of this beta</h3>
+<ul>
+<li>Windows only, in English.</li>
+<li>Not code-signed yet: the Windows warnings above.</li>
+<li>Files go to a folder on your PC (a SharePoint library synced with OneDrive works as one).</li>
+<li>One run at a time.</li>
+</ul>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>WeekSplit is an independent project, not affiliated with or endorsed by KoboToolbox.</p>
+    <p>Public beta: WeekSplit is provided “as is”, without warranty of any kind. Read the <a href="disclaimer.html">disclaimer</a> before you use it, and keep your own export of a form from Kobo before your first deletion.</p>
+    <p>© 2026 Pyabalo Victor Komou · <a href="LICENSE.txt">MIT License</a> · <a href="mailto:weeksplit@gmail.com">weeksplit@gmail.com</a></p>
+  </div>
+</footer>
+</body>
+</html>
