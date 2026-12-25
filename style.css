@@ -198,6 +198,7 @@ h3 { font-size: 19px; font-weight: 650; }
   text-decoration: none;
 }
 .button:hover { filter: brightness(1.1); text-decoration: none; }
+.under-button { font-size: 15px; margin: 10px 0 0; } /* the release page, under the Download button */
 .meta { color: var(--muted); font-size: 15px; margin: 12px 0 0; }
 .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; padding: 0; list-style: none; }
 .badges li {
@@ -325,7 +326,7 @@ section + section { border-top: 1px solid var(--line); }
    headings, lists, cards, code, the hero's lines and the footer stay left-aligned. */
 @media (min-width: 900px) {
   main p { text-align: justify; -webkit-hyphens: auto; hyphens: auto; }
-  main li p, main .card p, main .hash, main .meta, main .tagline { text-align: left; -webkit-hyphens: manual; hyphens: manual; }
+  main li p, main .card p, main .hash, main .meta, main .tagline, main .under-button { text-align: left; -webkit-hyphens: manual; hyphens: manual; }
 }
 
 @media (max-width: 820px) {
